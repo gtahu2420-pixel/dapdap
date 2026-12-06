@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wrapped dap dap 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efede7;--ink:#111;--gray:#8a8a8a;--red:#d7263d}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+#story{height:100svh;overflow-y:scroll;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+.s{height:100svh;scroll-snap-align:start;display:grid;place-content:center;justify-items:center;text-align:center;padding:30px 26px;position:relative;overflow:hidden}
+.s.dark{background:#111;color:#f3f3f3}
+h1,h2{font-family:'Playfair Display',Georgia,serif;line-height:1.1}
+h1{font-size:clamp(2.6rem,12vw,4.4rem)} h2{font-size:clamp(2rem,9vw,3.2rem)}
+em{font-style:italic;color:var(--red)} .dark em{color:#ddd}
+p{max-width:30ch;color:#444;margin-top:14px;line-height:1.5} .dark p{color:#bbb}
+.big{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(3rem,16vw,5.5rem)}
+.btn{margin-top:26px;padding:12px 28px;border:2px solid var(--ink);background:var(--ink);color:#fff;border-radius:99px;font:700 1rem 'Space Grotesk';cursor:pointer}
+.btn.o{background:transparent;color:inherit;border-color:currentColor}
+.dark .btn{background:#f3f3f3;color:#111;border-color:#f3f3f3}.dark .btn.o{background:transparent;color:#f3f3f3}
+#web{position:absolute;inset:0;opacity:.09;pointer-events:none}
+/* kue */
+#cake{cursor:pointer;width:200px;height:200px;margin:10px auto}
+#cake .f{transform-origin:center bottom;animation:fl .5s ease-in-out infinite alternate}
+@keyframes fl{to{transform:scaleY(1.25) rotate(4deg)}}
+.off .f{display:none}
+canvas#c{position:fixed;inset:0;pointer-events:none;z-index:9}
+/* vinyl */
+.vinyl{width:min(62vw,250px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(#111 0 3px,#1f1f1f 3px 5px);display:grid;place-items:center;box-shadow:0 14px 34px rgba(0,0,0,.35);animation:sp 6s linear infinite;animation-play-state:paused;margin-bottom:22px}
+.on .vinyl,.vinyl.on{animation-play-state:running}
+.vinyl b{width:36%;aspect-ratio:1;border-radius:50%;background:var(--red);display:grid;place-items:center;color:#fff;font:700 .7rem 'Space Grotesk'}
+@keyframes sp{to{transform:rotate(360deg)}}
+.pill{display:inline-block;margin-top:8px;font-size:.8rem;color:var(--gray)}
+.eq{display:flex;gap:4px;height:22px;align-items:flex-end;margin-top:12px}
+.eq i{width:5px;background:var(--red);border-radius:3px;animation:b .8s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}.eq i:nth-child(4){animation-delay:.1s}
+@keyframes b{0%,100%{height:20%}50%{height:100%}}
+.hint{position:absolute;bottom:18px;font-size:.8rem;color:var(--gray)}
+#yt{position:fixed;right:8px;bottom:8px;width:1px;height:1px;opacity:0;pointer-events:none}
+.sp{width:100%;max-width:340px;height:152px;border:0;border-radius:12px;margin-top:14px}
+#dots{position:fixed;right:10px;top:50%;transform:translateY(-50%);display:grid;gap:6px;z-index:5}
+#dots i{width:6px;height:6px;border-radius:50%;background:#9996;transition:.3s}#dots i.a{background:var(--red);transform:scale(1.5)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas><div id="yt"></div><div id="dots"></div>
+<div id="story">
+
+<section class="s" data-k="gate">
+  <svg id="web" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#000" stroke-width=".5"><path d="M100 100L0 0M100 100L100 0M100 100L200 0M100 100L200 100M100 100L200 200M100 100L100 200M100 100L0 200M100 100L0 100"/><circle cx="100" cy="100" r="20"/><circle cx="100" cy="100" r="40"/><circle cx="100" cy="100" r="65"/><circle cx="100" cy="100" r="95"/></g></svg>
+  <h2>Ada kejutan buat <em>dap dap</em></h2>
+  <svg id="cake" viewBox="0 0 200 200" aria-label="Kue, ketuk untuk meniup lilin">
+    <rect x="30" y="110" width="140" height="60" rx="8" fill="#111"/><rect x="30" y="110" width="140" height="16" rx="8" fill="#8a8a8a"/>
+    <g fill="#d7263d"><rect x="60" y="72" width="8" height="38"/><rect x="96" y="62" width="8" height="48"/><rect x="132" y="72" width="8" height="38"/></g>
+    <g class="f" fill="#ffb703"><path d="M64 52c6 8 6 14 0 18-6-4-6-10 0-18z"/><path d="M100 42c6 8 6 14 0 18-6-4-6-10 0-18z"/><path d="M136 52c6 8 6 14 0 18-6-4-6-10 0-18z"/></g>
+  </svg>
+  <p id="gp">Ketuk kuenya untuk meniup lilin.</p>
+  <button class="btn" id="start" hidden>Mulai Wrapped-mu</button>
+</section>
+
+<section class="s" data-k="intro">
+  <span class="pill">27 Desember</span>
+  <h1>Wrapped<br><em>dap dap</em><br>2026</h1>
+  <p>Setahun jadi teman, dirangkum dalam beberapa menit. Geser ke atas.</p>
+  <span class="hint">geser ke atas</span>
+</section>
+
+<section class="s dark" data-k="stat1">
+  <p style="margin:0 0 8px">Tahun ini kamu sudah</p>
+  <div class="big" id="n1" data-to="48678">0</div>
+  <h2>menit jadi <em>pendengar</em> yang baik</h2>
+  <p>Terima kasih sudah selalu hadir.</p>
+</section>
+
+<section class="s" data-k="stat2">
+  <p style="margin:0 0 8px">Kamu masuk</p>
+  <div class="big">Top 1%</div>
+  <h2>orang cuek yang <em>paling susah</em> didekati</h2>
+  <p>Dan aku berhasil. Butuh usaha, tapi worth it.</p>
+</section>
+
+<section class="s" data-k="song" data-i="0">
+  <span class="pill">Playlist kita, lagu 1 dari 3</span>
+  <div class="vinyl"><b>#1</b></div>
+  <h2>December</h2><span class="pill">Neck Deep</span>
+  <p>Lagu sesuai bulan kelahiranmu. Entah kenapa masih kuingat, ini lagi favoritmu.</p>
+  <div class="eq"><i></i><i></i><i></i><i></i></div><div class="slot"></div>
+</section>
+
+<section class="s dark" data-k="song" data-i="1">
+  <span class="pill">Playlist kita, lagu 2 dari 3</span>
+  <div class="vinyl"><b>#2</b></div>
+  <h2>Rahasia Hati</h2><span class="pill">Nidji</span>
+  <p>Lagu ini mengingatkanku pada saat aku mulai punya perasaan ke kamu. Vibes-ku ke kamu banget.</p>
+  <div class="eq"><i></i><i></i><i></i><i></i></div><div class="slot"></div>
+</section>
+
+<section class="s" data-k="song" data-i="2">
+  <span class="pill">Playlist kita, lagu 3 dari 3</span>
+  <div class="vinyl"><b>#3</b></div>
+  <h2>Best Friend</h2><span class="pill">Rex Orange County</span>
+  <p>Entah kenapa lagu ini melekat banget di hati, sejak kita bikin playlist kolaborasi.</p>
+  <div class="eq"><i></i><i></i><i></i><i></i></div><div class="slot"></div>
+</section>
+
+<section class="s dark" data-k="level">
+  <span class="pill">Pencapaian baru</span>
+  <div class="big">Level <span id="umur">16</span></div>
+  <h2><em>Unlocked</em></h2>
+  <p>Kamu baik, kuat, dan selalu hadir. Itu kekuatan super versimu.</p>
+</section>
+
+<section class="s" data-k="ucap">
+  <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"><circle cx="32" cy="34" r="7" fill="#d7263d" stroke="none"/><path d="M26 30L12 18M26 38L12 50M38 30l14-12M38 38l14 12M25 34H8M39 34h17M32 27V10M32 41v14"/></svg>
+  <h2>Selamat ulang tahun, <em>dap dap</em></h2>
+  <p>Semoga dari tahun sebelumnya ke tahun selanjutnya kamu selalu jadi anak yang hangat, penuh kebahagiaan, dan menyebarkan senyum ke semua orang.</p>
+</section>
+
+<section class="s dark" data-k="end">
+  <div class="vinyl"><b>2026</b></div>
+  <h2>Satu pertanyaan <em>kecil</em></h2>
+  <p id="q">Aku nunggu jawabanmu, kita official?</p>
+  <div><button class="btn" id="y">Iya</button> <button class="btn o" id="m">Aku pikir dulu</button></div>
+</section>
+
+</div>
+<script>
+const UMUR=16;
+const LAGU=[
+ {sp:'4oVdhvxZrKQTM9ZsUIZa3S',yt:'',a:55,b:82},
+ {sp:'48BWWtyjFE2le9sIqJitoL',yt:'',a:0,b:75},
+ {sp:'3rPtS4nfpy7PsARctAWpzd',yt:'',a:100,b:130}
+]; // isi yt dengan ID video YouTube agar reff diputar otomatis
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#umur').textContent=UMUR;
+const story=$('#story'),secs=$$('.s'),dots=$('#dots');
+secs.forEach(()=>dots.append(document.createElement('i')));
+let started=false,yp=null,ready=false,cur=-1;
+// confetti
+const cv=$('#c'),x=cv.getContext('2d');let ps=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener('resize',rs);
+function boom(){ps=Array.from({length:140},()=>({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-3,c:['#111','#8a8a8a','#fff','#d7263d'][Math.random()*4|0],r:Math.random()*6+3,l:120}));tick()}
+function tick(){x.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.l--;x.fillStyle=p.c;x.fillRect(p.x,p.y,p.r,p.r*1.6)});ps=ps.filter(p=>p.l>0);if(ps.length)requestAnimationFrame(tick)}
+// kue
+$('#cake').onclick=()=>{if($('#cake').classList.contains('off'))return;$('#cake').classList.add('off');$('#gp').textContent='Yeay! Semoga semua harapanmu terkabul.';$('#start').hidden=false;boom()};
+// YouTube
+const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.append(t);
+window.onYouTubeIframeAPIReady=()=>{yp=new YT.Player('yt',{width:200,height:200,playerVars:{playsinline:1},events:{onReady:()=>{ready=true;if(cur>=0)play(cur)}}})};
+function play(i){
+  const L=LAGU[i],sec=$$('[data-k=song]')[i],slot=sec.querySelector('.slot');
+  if(yp&&ready)yp.stopVideo();
+  $$('.slot').forEach(s=>s.innerHTML='');
+  if(L.yt&&ready){yp.loadVideoById({videoId:L.yt,startSeconds:L.a,endSeconds:L.b})}
+  else if(!L.yt){slot.innerHTML='<iframe class="sp" src="https://open.spotify.com/embed/track/'+L.sp+'?utm_source=generator" allow="autoplay; encrypted-media" loading="lazy" title="Pemutar"></iframe>'}
+}
+$('#start').onclick=()=>{started=true;story.scrollTo({top:innerHeight,behavior:'smooth'})};
+// angka naik
+function count(el){const to=+el.dataset.to;let v=0;const st=to/60;const id=setInterval(()=>{v+=st;if(v>=to){v=to;clearInterval(id)}el.textContent=Math.round(v).toLocaleString('id-ID')},20)}
+let counted=false;
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const i=secs.indexOf(e.target);dots.childNodes.forEach((d,j)=>d.classList.toggle('a',j===i));
+  const k=e.target.dataset.k;
+  if(k==='stat1'&&!counted){counted=true;count($('#n1'))}
+  if(k==='song'&&started){cur=+e.target.dataset.i;play(cur)}
+  else if(k!=='song'){cur=-1;if(yp&&ready)yp.stopVideo()}
+  if(k==='level'||k==='ucap')boom();
+}),{root:story,threshold:.6});
+secs.forEach(s=>io.observe(s));
+$('#y').onclick=()=>{$('#q').textContent='Yeay! Terima kasih ya. Selamat ulang tahun, dap dap.';boom()};
+$('#m').onclick=()=>{$('#q').textContent='Santai aja, tidak ada buru-buru. Yang penting kamu senang hari ini.'};
+</script>
+</body>
+</html>
